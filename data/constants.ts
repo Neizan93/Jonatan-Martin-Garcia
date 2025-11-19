@@ -827,7 +827,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: "t5",
-    name: "marta castillo amate",
+    name: "Marta Castillo Amate",
     role: "Product designer",
     company: "MANGO",
     category: "colleague",
@@ -897,7 +897,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: "t12",
-    name: "martin Schinca Dominguez",
+    name: "Martin Schinca Dominguez",
     role: "Analista y desarrollador ETL",
     company: "MANGO",
     category: "colleague",
@@ -977,7 +977,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: "t20",
-    name: "CARMEN BELÓN LAURÍN",
+    name: "Carmen Belón Laurín",
     role: "Senior Manager",
     company: "BABEL",
     category: "manager",
