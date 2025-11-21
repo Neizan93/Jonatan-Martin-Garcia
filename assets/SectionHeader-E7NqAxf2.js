@@ -1,1 +1,0 @@
-import{j as t}from"./index-xNb_7Jzo.js";const m=({title:e,subtitle:s})=>t.jsxs("div",{className:"mb-12 md:mb-20 text-center",children:[t.jsx("h2",{className:"text-3xl md:text-5xl font-bold text-slate-100 mb-4 tracking-tight",children:e}),s&&t.jsx("div",{className:"h-1 w-24 bg-primary-500 mx-auto rounded-full"})]});export{m as S};
