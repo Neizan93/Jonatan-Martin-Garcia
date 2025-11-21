@@ -12,24 +12,23 @@ export const TestimonialCard: React.FC<{ item: typeof TESTIMONIALS[0] }> = React
   const isLong = text.length > MAX_CHARS;
 
   return (
-    <div className="bg-slate-800/30 p-4 sm:p-6 rounded-2xl border border-slate-800 hover:border-slate-600 transition-all flex flex-col h-full">
+    <div className="bg-slate-800/40 p-4 sm:p-6 rounded-2xl border border-slate-700/50 hover:border-primary-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/10 backdrop-blur-md hover:bg-slate-800/60 flex flex-col h-full hover:-translate-y-1">
       <div className="mb-4 text-primary-500 flex justify-between items-start">
         <Quote size={24} className="rotate-180 opacity-50" />
         <span className="text-xs text-slate-600 font-mono">{item.date}</span>
       </div>
-      
+
       <div className="flex-grow mb-4 relative">
-        <div 
-          className={`text-slate-300 text-sm leading-relaxed italic transition-all break-words ${
-            isExpanded 
-              ? 'max-h-[300px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-600 scrollbar-track-transparent' 
+        <div
+          className={`text-slate-300 text-sm leading-relaxed italic transition-all break-words ${isExpanded
+              ? 'max-h-[300px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-600 scrollbar-track-transparent'
               : 'line-clamp-4'
-          }`}
+            }`}
         >
           "{text}"
         </div>
         {isLong && (
-          <button 
+          <button
             onClick={() => setIsExpanded(!isExpanded)}
             className="text-primary-400 text-xs mt-2 hover:text-primary-300 font-medium focus:outline-none focus:underline flex items-center gap-1"
             aria-expanded={isExpanded}
