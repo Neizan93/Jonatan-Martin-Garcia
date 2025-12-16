@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Users, Star, Briefcase, School } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { SectionHeader } from './ui/SectionHeader';
@@ -23,10 +23,10 @@ export const Testimonials = () => {
     return TESTIMONIALS.filter(item => item.category === filter);
   }, [filter]);
 
-  // Reset visible count when filter changes
-  useEffect(() => {
+  const handleFilterChange = (newFilter: TestimonialCategory | 'all' | 'academic') => {
+    setFilter(newFilter);
     setVisibleCount(6);
-  }, [filter]);
+  };
 
   const filters = [
     { id: 'all', label: t.testimonials.filters.all, icon: Users },
@@ -51,7 +51,7 @@ export const Testimonials = () => {
               return (
                 <button
                   key={f.id}
-                  onClick={() => setFilter(f.id as any)}
+                  onClick={() => handleFilterChange(f.id as TestimonialCategory | 'all' | 'academic')}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${isActive
                     ? 'bg-primary-600 text-white shadow-lg shadow-primary-500/25'
                     : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'

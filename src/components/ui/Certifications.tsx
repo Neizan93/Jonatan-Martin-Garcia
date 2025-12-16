@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Award, Calendar, BookOpen, ChevronDown, ChevronUp, Layers, Code2, Database, Globe, Layout } from 'lucide-react';
 import { CERTIFICATIONS } from '../../data/constants';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -55,10 +55,10 @@ export const Certifications = () => {
     return CERTIFICATIONS.filter(cert => cert.category === filter);
   }, [filter]);
 
-  // Reset visible count when filter changes
-  useEffect(() => {
+  const handleFilterChange = (newFilter: CertificationCategory | 'all') => {
+    setFilter(newFilter);
     setVisibleCount(8);
-  }, [filter]);
+  };
 
   const isExpanded = visibleCount >= filteredCertifications.length;
 
@@ -94,7 +94,7 @@ export const Certifications = () => {
             return (
               <button
                 key={f.id}
-                onClick={() => setFilter(f.id as any)}
+                onClick={() => handleFilterChange(f.id as CertificationCategory | 'all')}
                 role="tab"
                 aria-selected={isActive}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary-500 ${

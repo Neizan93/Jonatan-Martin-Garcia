@@ -4,7 +4,7 @@ import { Briefcase } from 'lucide-react';
 import { EXPERIENCE } from '../../data/constants';
 import { useLanguage } from '../../hooks/useLanguage';
 
-export const ExperienceCard: React.FC<{ item: typeof EXPERIENCE[0]; index: number }> = React.memo(({ item, index }) => {
+export const ExperienceCard: React.FC<{ item: typeof EXPERIENCE[0]; index: number }> = React.memo(({ item }) => {
   const { lang } = useLanguage();
 
   return (
